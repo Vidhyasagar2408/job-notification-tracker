@@ -1,0 +1,52 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Colors - max 4 across UI */
+  --color-background: #F7F6F3;
+  --color-text-primary: #111111;
+  --color-accent: #8B0000;
+  --color-success: #5a6d5a;
+  --color-warning: #8a7a4a;
+
+  /* Spacing scale: 8, 16, 24, 40, 64 */
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 40px;
+  --space-5: 64px;
+
+  /* Typography */
+  --font-serif: "Source Serif 4", Georgia, serif;
+  --font-sans: "Source Sans 3", system-ui, sans-serif;
+
+  --text-body: 17px;
+  --text-body-sm: 16px;
+  --text-body-lg: 18px;
+  --line-height-body: 1.7;
+  --line-height-heading: 1.3;
+
+  --max-width-text: 720px;
+  --border-radius: 4px;
+  --transition-duration: 175ms;
+  --transition-ease: ease-in-out;
+}
+
+@layer base {
+  html {
+    @apply antialiased;
+  }
+
+  body {
+    @apply bg-background text-text-primary;
+    font-family: var(--font-sans);
+    font-size: var(--text-body);
+    line-height: var(--line-height-body);
+  }
+
+  /* Focus styles - clear, accessible */
+  *:focus-visible {
+    @apply outline-2 outline-offset-2 outline-accent;
+  }
+}
