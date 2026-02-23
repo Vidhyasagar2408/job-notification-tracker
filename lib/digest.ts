@@ -1,4 +1,5 @@
 import type { Job } from "./jobs-data";
+import { getSourceApplyUrl } from "./jobs-data";
 import { loadPreferences } from "./preferences";
 import { computeMatchScore } from "./match-score";
 
@@ -73,7 +74,7 @@ export function digestToPlainText(jobs: DigestJob[]): string {
   jobs.forEach((job, i) => {
     lines.push(`${i + 1}. ${job.title} @ ${job.company}`);
     lines.push(`   ${job.location} · ${job.experience} · Match: ${job.matchScore}`);
-    lines.push(`   Apply: ${job.applyUrl}`);
+    lines.push(`   Apply: ${getSourceApplyUrl(job)}`);
     lines.push("");
   });
 

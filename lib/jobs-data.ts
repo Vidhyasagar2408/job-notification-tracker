@@ -919,3 +919,30 @@ export const JOBS: Job[] = [
       "Work on ad tech and analytics. ML models for programmatic advertising.",
   },
 ];
+
+/**
+ * Returns the source-portal apply URL (LinkedIn, Naukri, Indeed)
+ * so Apply opens the correct job portal with relevant search.
+ */
+export function getSourceApplyUrl(job: {
+  id: string;
+  title: string;
+  company: string;
+  location: string;
+  source: JobSource;
+  applyUrl: string;
+}): string {
+  const query = encodeURIComponent(`${job.title} ${job.company}`);
+  const location = encodeURIComponent(job.location);
+
+  switch (job.source) {
+    case "LinkedIn":
+      return `https://www.linkedin.com/jobs/search/?keywords=${query}`;
+    case "Naukri":
+      return `https://www.naukri.com/jobs?k=${query}`;
+    case "Indeed":
+      return `https://in.indeed.com/jobs?q=${query}&l=${location}`;
+    default:
+      return job.applyUrl;
+  }
+}

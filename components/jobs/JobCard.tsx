@@ -1,6 +1,7 @@
 "use client";
 
 import type { Job } from "@/lib/jobs-data";
+import { getSourceApplyUrl } from "@/lib/jobs-data";
 import type { JobStatus } from "@/lib/job-status";
 import { Button } from "@/components/design-system";
 
@@ -125,7 +126,7 @@ export function JobCard({
           {isSaved ? "Saved" : "Save"}
         </Button>
         <a
-          href={job.applyUrl}
+          href={getSourceApplyUrl(job)}
           target="_blank"
           rel="noopener noreferrer"
           className="inline-flex items-center justify-center rounded border border-text-primary/30 px-4 py-2 font-sans text-body-sm font-medium text-text-primary transition-colors duration-[175ms] ease-in-out hover:border-text-primary/50 hover:bg-text-primary/5"

@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useCallback } from "react";
 import Link from "next/link";
-import { JOBS } from "@/lib/jobs-data";
+import { JOBS, getSourceApplyUrl } from "@/lib/jobs-data";
 import { usePreferences } from "@/lib/use-preferences";
 import { useJobStatus } from "@/lib/use-job-status";
 import {
@@ -175,7 +175,7 @@ export default function DigestPage() {
                     Match Score: {job.matchScore}
                   </p>
                   <a
-                    href={job.applyUrl}
+                    href={getSourceApplyUrl(job)}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="mt-2 inline-block rounded border border-accent bg-accent px-4 py-2 font-sans text-body-sm font-medium text-background transition-colors duration-[175ms] ease-in-out hover:bg-accent/90"
